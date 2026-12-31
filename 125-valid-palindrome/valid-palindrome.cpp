@@ -1,24 +1,21 @@
 class Solution {
 public:
+    bool isAlphaNum(char ch) {
+        return ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9'));
+    }
     bool isPalindrome(string s) {
-        string r = "";
-        for(int i = 0; i < s.size(); i++) {
-            if(s[i] >= 'a' && s[i] <= 'z') {
-                r += s[i];
-            }else if(s[i] >= 'A' && s[i] <= 'Z') {
-                r += ('a' + (s[i] - 'A'));
-            }else if(s[i] >= '0' && s[i] <= '9'){
-                r += s[i];
-            }
-        }
-        // r = "amanaplanacanalpanama"
-        int i = 0, j = r.size()-1;
+        int i = 0, j = s.size() - 1;
         while(i < j) {
-            if(r[i] == r[j]){
+            // *!aabaa
+            if(!isAlphaNum(s[i])) i++;
+            else if(!isAlphaNum(s[j])) j--;
+            else {
+                char chi = s[i], chj = s[j];
+                if(chi >= 'A' && chi <= 'Z') chi = 'a' + (chi - 'A');
+                if(chj >= 'A' && chj <= 'Z') chj = 'a' + (chj - 'A');
+                if(chi != chj) return false;
                 i++;
                 j--;
-            }else{
-                return false;
             }
         }
         return true;
